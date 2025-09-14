@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-lg mt-4">
+            <div class="card-header text-center bg-primary text-white">
+                <h2>결과보기</h2>
+            </div>
+            <div class="card-body">
+                <h4 class="text-center mb-4">총점: {{ score }} / {{ total_questions }} 점</h4>
+
+                {% for result in results_detail %}
+                <div class="card mb-3 {{ 'border-success' if result.is_correct else 'border-danger' }}">
+                    <div class="card-body">
+                        <h5 class="card-title">문제 {{ result.question_num }}: {{ result.question_content }}</h5>
+                        <p><strong>정답:</strong> {{ result.correct_answer }}</p>
+                        <p><strong>내 답변:</strong> <span class="{{ 'text-success' if result.is_correct else 'text-danger' }}">{{ result.user_answer }}</span> {% if not result.is_correct %}(오답){% else %}(정답){% endif %}</p>
+                        <p><strong>해설:</strong> {{ result.explanation }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="d-grid mt-4">
+                    <a href="{{ url_for('quiz', new=True) }}" class="btn btn-primary btn-lg rounded-pill">문제풀기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
